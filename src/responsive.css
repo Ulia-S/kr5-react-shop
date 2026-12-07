@@ -1,0 +1,171 @@
+/* ============================================================
+   Адаптив. Mobile First.
+   ============================================================ */
+
+img, video { max-width: 100%; height: auto; }
+
+body { overflow-x: hidden; }
+
+/* ---------- Навигация ---------- */
+/* Мобильная навигация — горизонтальная, элементы сжимаются */
+@media (max-width: 900px) {
+  .site-nav__link { padding: 8px 6px; font-size: 12px; }
+  .site-header__theme,
+  .site-header__cta { min-height: 32px; padding: 0 10px; font-size: 11px; }
+  .cart-counter,
+  .fav-counter { display: none; }  /* на мобильных счётчики скрываем */
+}
+
+
+/* ---------- Hero на мобильных ---------- */
+.hero {
+  min-height: 100svh;
+  padding-top: clamp(100px, 16vh, 180px);
+}
+
+@media (min-width: 900px) {
+  .hero { padding-top: clamp(140px, 20vh, 220px); }
+}
+
+/* ---------- Сетка карточек ---------- */
+.products-grid { grid-template-columns: 1fr; }
+
+.product-card__title,
+.product-card__description { overflow-wrap: anywhere; }
+
+@media (min-width: 640px) {
+  .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Каталог ---------- */
+@media (min-width: 900px) {
+  .catalog-layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-areas: "filters products";
+    align-items: start;
+  }
+  .catalog-filters {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+/* ---------- Страница товара ---------- */
+@media (min-width: 900px) {
+  .product-detail {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+  }
+  .product-gallery__item { flex: 0 0 auto; scroll-snap-align: start; }
+}
+
+/* ---------- Форма ---------- */
+@media (min-width: 768px) {
+  .order-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .order-form__group--wide,
+  .order-form__actions,
+  .order-form__field--checkbox { grid-column: 1 / -1; }
+}
+
+/* ---------- Кнопка «наверх» ---------- */
+@media (min-width: 768px) {
+  .to-top { right: var(--space-xl); bottom: var(--space-xl); }
+}
+
+.catalog-filters { grid-area: filters; }
+.catalog-products { grid-area: products; }
+
+@media (max-width: 899px) {
+  .catalog-toolbar { grid-template-columns: 1fr; }
+}
+
+/* ===== Адаптивные исправления ===== */
+@media (min-width: 900px) {
+  .catalog-toolbar {
+    width: min(100% - 32px, var(--container-width));
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 24px auto;
+  }
+  .catalog-toolbar__field { min-width: 0; }
+}
+@media (max-width: 899px) {
+  .catalog-toolbar {
+    width: min(100% - 32px, var(--container-width));
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin: 20px auto;
+  }
+  .catalog-products { width: min(100% - 32px, var(--container-width)); }
+  .products-grid { gap: 18px; }
+  .site-header { position: relative; }
+  .site-header__inner { flex-wrap: wrap; justify-content: center; }
+  .site-nav { width: 100%; overflow-x: auto; }
+  .site-nav__list { justify-content: center; flex-wrap: wrap; }
+}
+@media (max-width: 639px) {
+  .products-grid { grid-template-columns: 1fr; }
+  .product-card { margin-bottom: 4px; }
+}
+
+
+/* ===== Главная страница: прозрачная шапка и Hero на весь экран ===== */
+.site-header.site-header--home {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.site-header--home .site-header__logo,
+.site-header--home .site-nav__link,
+.site-header--home .cart-counter,
+.site-header--home .fav-counter {
+  color: #fff !important;
+}
+
+.site-header--home .site-nav__link--active,
+.site-header--home .site-nav__link:hover {
+  color: #fff !important;
+  background: rgb(255 255 255 / 18%) !important;
+}
+
+.site-header--home .site-header__theme {
+  color: #fff !important;
+  border-color: #fff !important;
+  background: transparent !important;
+}
+
+.site-header--home .site-header__theme:hover {
+  color: #111 !important;
+  background: #fff !important;
+}
+
+.hero {
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 120px 24px 48px;
+}
+
+@media (max-width: 899px) {
+  .hero {
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    padding: 130px 20px 40px;
+  }
+}

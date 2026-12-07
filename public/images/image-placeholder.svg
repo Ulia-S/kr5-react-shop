@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+ <rect width="640" height="480" fill="#e8edf2"/>
+ <g fill="none" stroke="#8495a6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M190 300h260l-28-86H228z"/><path d="M255 180a65 65 0 0 1 130 0"/><path d="M320 110v-35"/><path d="M210 155l-28-28"/><path d="M430 155l28-28"/>
+ </g><text x="320" y="375" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" fill="#536475">MeteoMarket</text>
+</svg>
